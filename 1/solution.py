@@ -1,5 +1,3 @@
-import os
-
 ITEM_INDEX = 0
 COUNT_INDEX = 1
 
