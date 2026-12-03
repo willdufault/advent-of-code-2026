@@ -2,9 +2,9 @@ ITEM_INDEX = 0
 COUNT_INDEX = 1
 
 
-def solve(data: list[int], reverse: bool) -> int:
+def solve(bins: list[int], reverse: bool) -> int:
     frequencies = {}
-    for item in data:
+    for item in bins:
         frequencies[item] = frequencies.get(item, 0) + 1
 
     pairs = list(frequencies.items())
@@ -16,15 +16,15 @@ def solve(data: list[int], reverse: bool) -> int:
     return result
 
 
-def solve_part_1(data: list[int]) -> int:
-    return solve(data, True)
+def solve_part_1(bins: list[int]) -> int:
+    return solve(bins, True)
 
 
-def solve_part_2(data: list[int]) -> int:
-    return solve(data, False)
+def solve_part_2(bins: list[int]) -> int:
+    return solve(bins, False)
 
 
-test_data = """\
+test_bins = """\
 57
 57
 55
@@ -46,13 +46,13 @@ test_data = """\
 43
 43
 76"""
-test_data = list(map(int, test_data.split()))
-assert solve_part_1(test_data) == 186276
-assert solve_part_2(test_data) == 193050
+test_bins = list(map(int, test_bins.split()))
+assert solve_part_1(test_bins) == 186276
+assert solve_part_2(test_bins) == 193050
 
 with open("input.txt") as file:
-    data = file.readlines()
-    data = list(map(int, data))
+    bins = file.readlines()
+    bins = list(map(int, bins))
 
-print("part 1:", solve_part_1(data))  # 208811148
-print("part 2:", solve_part_2(data))  # 36672000
+print("part 1:", solve_part_1(bins))  # 208811148
+print("part 2:", solve_part_2(bins))  # 36672000
