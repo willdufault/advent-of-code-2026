@@ -1,16 +1,20 @@
 import os
-from collections import Counter
 
+ITEM_INDEX = 0
 COUNT_INDEX = 1
 
 
 def solve(data: list[int], reverse: bool) -> int:
-    frequencies = list(Counter(data).items())
-    frequencies.sort(key=lambda pair: pair[COUNT_INDEX], reverse=reverse)
+    frequencies = {}
+    for item in data:
+        frequencies[item] = frequencies.get(item, 0) + 1
+
+    pairs = list(frequencies.items())
+    pairs.sort(key=lambda pair: pair[COUNT_INDEX], reverse=reverse)
 
     result = 1
     for index in range(3):
-        result *= frequencies[index][0]
+        result *= pairs[index][ITEM_INDEX]
     return result
 
 
@@ -52,5 +56,5 @@ with open("input.txt") as file:
     data = file.readlines()
     data = list(map(int, data))
 
-print("part 1:", solve_part_1(data))
-print("part 2:", solve_part_2(data))
+print("part 1:", solve_part_1(data))  # 208811148
+print("part 2:", solve_part_2(data))  # 36672000
