@@ -1,9 +1,8 @@
-NO_SOLUTION = -1
 WAYPOINTS = "roygbv"
-WAYPOINTS_ORDER = "rvbgyo"
+LONGEST_WAYPOINTS_ORDER = "rvbgyo"
 
 
-def solve(program: str) -> int:
+def solve_part_1(program: str) -> int:
     distance = 0
     for next_waypoint in program:
         distance += 1
@@ -12,16 +11,14 @@ def solve(program: str) -> int:
     return distance
 
 
-def solve_part_1(program: str) -> int:
-    return solve(program)
-
-
 def solve_part_2(program: str) -> int:
-    reordered = sorted(
-        list(program), key=lambda waypoint: WAYPOINTS_ORDER.index(waypoint)
+    # Sort the waypoints in reverse order from "r" since we start on it.
+    longest_program = sorted(
+        list(program),
+        key=lambda waypoint: LONGEST_WAYPOINTS_ORDER.index(waypoint),
     )
-    program = "".join(reordered)
-    return solve(program)
+    longest_program = "".join(longest_program)
+    return solve_part_1(longest_program)
 
 
 assert solve_part_1("obbvb") == 16
@@ -37,5 +34,5 @@ assert solve_part_2("roygbvroygbvroygbv") == 103
 with open("input.txt") as file:
     program = file.read().strip()
 
-print("part 1:", solve_part_1(program))
-print("part 2:", solve_part_2(program))
+print("part 1:", solve_part_1(program))  # 3368
+print("part 2:", solve_part_2(program))  # 5629

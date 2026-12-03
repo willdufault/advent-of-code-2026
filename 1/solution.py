@@ -24,29 +24,10 @@ def solve_part_2(bins: list[int]) -> int:
     return solve(bins, False)
 
 
-test_bins = """\
-57
-57
-55
-57
-76
-78
-57
-45
-43
-78
-43
-76
-43
-78
-57
-45
-57
-76
-43
-43
-76"""
-test_bins = list(map(int, test_bins.split()))
+with open("test_input.txt") as file:
+    test_bins = file.readlines()
+    test_bins = list(map(int, test_bins))
+
 assert solve_part_1(test_bins) == 186276
 assert solve_part_2(test_bins) == 193050
 
